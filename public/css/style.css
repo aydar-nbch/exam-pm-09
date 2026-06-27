@@ -1,0 +1,862 @@
+/* ==========================================================================
+   1. БАЗОВЫЕ СТИЛИ
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #faf6f0;
+    color: #203d5c;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main.container {
+    flex: 1;
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+/* ==========================================================================
+   2. ШАПКА САЙТА
+   ========================================================================== */
+.main-header {
+    background-color: #f8fcff;
+    color: #203d5c;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 100;
+}
+
+.header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    height: 95px;
+    width: auto;
+}
+
+.logo h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.menu-responsive-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex: 1;
+    margin-left: 40px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-menu a {
+    color: #203d5c;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: #d24600;
+}
+
+.nav-admin {
+    background-color: #203d5c;
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: #fff !important;
+}
+
+.logout-btn {
+    background: none;
+    border: 1px solid #203d5c;
+    color: #203d5c;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #203d5c;
+    color: white;
+}
+
+/* ==========================================================================
+   АДАПТИВНОЕ БУРГЕР-МЕНЮ
+   ========================================================================== */
+.burger-checkbox {
+    display: none;
+}
+
+.burger-btn {
+    display: none;
+    position: relative;
+    width: 30px;
+    height: 20px;
+    cursor: pointer;
+}
+
+/* Три полоски бургера */
+.burger-btn span,
+.burger-btn::before,
+.burger-btn::after {
+    position: absolute;
+    width: 100%;
+    background-color: #203d5c;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.burger-btn span {
+    top: 50%;
+    transform: translateY(-50%);
+    height: 3px;
+}
+
+.burger-btn::before {
+    content: "";
+    top: 0;
+    height: 3px;
+    width: 100%;
+}
+
+.burger-btn::after {
+    content: "";
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   СТИЛИ ДЛЯ УВЕДОМЛЕНИЙ И ФУТЕРА
+   ========================================================================== */
+.alert {
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.alert-success {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.main-footer {
+    background-color: #f8fcff;
+    color: #203d5c;
+    box-shadow: 4px 0px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 100;
+    padding: 20px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   СТИЛИ ГЛАВНОЙ СТРАНИЦЫ (HOME)
+   ========================================================================== */
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 35px;
+    position: relative;
+    color: #4a3b32;
+    font-weight: 600;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #203d5c;
+    /* Кофейный акцент */
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+
+
+/* Блок Слайдера */
+.slider-section {
+    margin-bottom: 60px;
+}
+
+.slider-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.slides {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Картинка не деформируется */
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(49, 38, 32, 0.6);
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 4px;
+    z-index: 10;
+    transition: background 0.3s;
+}
+
+.slider-btn:hover {
+    background: rgba(219, 119, 54, 0.9);
+}
+
+.prev {
+    left: 15px;
+}
+
+.next {
+    right: 15px;
+}
+
+/* Сетка карточек (Grid Layout) */
+.grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 5px;
+}
+
+.grid-layout .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    overflow: hidden;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(74, 59, 50, 0.02);
+    border: 1px solid #e8d8ce;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.grid-layout .card:hover .card-img {
+    transform: scale(1.03);
+}
+
+.card-body {
+    padding: 25px;
+}
+
+/* Контакты и отзывы на главной */
+.reviews-section {
+    margin-bottom: 60px;
+}
+
+.contacts-section {
+    margin-bottom: 40px;
+}
+
+.contact-card h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #4a3b32;
+}
+
+.contact-card p {
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+.filter-form {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    background-color: #fbf8f6;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e8d8ce;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    /* Чтобы на мобилках элементы переносились */
+}
+
+.filter-form .form-group {
+    flex: 1;
+    min-width: 200px;
+}
+
+.card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    /* Картинка заполняет блок без деформации */
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    display: block;
+    background-color: #f3e6de;
+    /* Плейсхолдер, если картинка не прогрузилась */
+    transition: transform 0.4s ease;
+}
+
+/* Пагинация Laravel */
+.pagination-wrapper {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.pagination-wrapper nav {
+    display: flex;
+    gap: 5px;
+}
+
+.pagination-wrapper .pagination,
+.pagination-wrapper nav span,
+.pagination-wrapper nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    background-color: #fff;
+    border: 1px solid #e8d8ce;
+    color: #4a3b32;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.pagination-wrapper nav a:hover {
+    background-color: #f3e6de;
+    border-color: #c8b5a6;
+}
+
+.pagination-wrapper nav .active span,
+.pagination-wrapper nav [aria-current="page"] span,
+.pagination-wrapper nav [aria-current="page"] .bg-blue-600 {
+    background-color: #d97736 !important;
+    color: #fff !important;
+    border-color: #d97736;
+}
+
+/*  */
+
+/* ==========================================================================
+   ФОРМЫ АВТОРИЗАЦИИ, РЕГИСТРАЦИИ
+   ========================================================================== */
+.booking-container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.container[style*="max-width: 500px"] {
+    padding: 0 15px;
+    box-sizing: border-box;
+}
+
+.booking-header,
+.booking-title,
+.contacts-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.booking-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #e8d8ce;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.container style+.card,
+div[style*="max-width: 500px"] .card {
+    background: #fff;
+    border: 1px solid #e8d8ce !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(74, 59, 50, 0.06);
+    padding: 35px !important;
+    transition: transform 0.3s ease;
+}
+
+.booking-form,
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form {
+    gap: 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.form-group label,
+.form-label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #4a3b32;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.form-label {
+    color: #555;
+}
+
+.form-control,
+.form-input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    color: #203d5c;
+    background-color: #fff;
+    border: 1px solid #dcd1c4;
+    border-radius: 8px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus,
+.form-input:focus {
+    border-color: #d97736;
+    box-shadow: 0 0 0 3px rgba(219, 119, 54, 0.15);
+}
+
+.form-input-file {
+    display: block;
+    width: 100%;
+}
+
+.file-input {
+    padding: 8px 12px;
+}
+
+/* Ошибки валидации форм */
+.form-control.is-invalid,
+.form-input.is-invalid {
+    border-color: #c5221f !important;
+    background-color: #fdf6f6;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(197, 34, 31, 0.15) !important;
+}
+
+.invalid-feedback,
+.form-group span[style*="color: #c5221f"] {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #c5221f;
+    animation: fadeInFormError 0.3s ease;
+}
+
+.form-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #d97736;
+    /* Кофейный маркер */
+    cursor: pointer;
+}
+
+.card p a {
+    font-weight: 600;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.card p a:hover {
+    color: #b35920 !important;
+    text-decoration: underline !important;
+}
+
+.form-actions {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-sizing: border-box;
+    padding: 12px 28px;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-block {
+    width: 100%;
+    padding: 12px;
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+}
+
+.btn-primary {
+    background-color: #203d5c;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #0b243e;
+}
+
+.btn-success {
+    background-color: #2e7d32;
+    color: #fff;
+}
+
+.btn-success:hover {
+    background-color: #1b5e20;
+}
+
+.btn-secondary {
+    background-color: #f4ebe4;
+    color: #6d5645;
+    border: 1px solid #e2d3c7;
+}
+
+.btn-secondary:hover {
+    background-color: #e8ded4;
+    color: #4a382c;
+}
+
+.btn-danger {
+    background-color: #c5221f;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #a31b18;
+}
+
+.btn-danger:disabled {
+    background-color: #eaa1a0;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Кастомные кнопки личного кабинета */
+.btn-submit-profile {
+    margin-top: 25px;
+    background: #007bff;
+    color: white;
+}
+
+.btn-submit-profile:hover {
+    background: #0056b3;
+}
+
+.btn-submit-review {
+    margin-top: 20px;
+    background: #28a745;
+    color: white;
+}
+
+.btn-submit-review:hover {
+    background: #218838;
+}
+
+/* ==========================================================================
+   АНИМАЦИИ ВЕБ-ИНТЕРФЕЙСА
+   ========================================================================== */
+@keyframes fadeInFormError {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+/* ==========================================================================
+    ГЛОБАЛЬНЫЕ МЕДИА-ЗАПРОСЫ (RESPONSIVE DESIGN)
+   ========================================================================== */
+/* Мобильные телефоны и Планшеты (до 900px) */
+@media (max-width: 900px) {
+    .burger-btn {
+        display: block;
+        color: #0b243e;
+        /* Показываем иконку бургера */
+    }
+
+    .menu-responsive-wrapper {
+        position: absolute;
+        top: 70px;
+        left: -100%;
+        /* Выезжающая шторка меню */
+        width: 100%;
+        height: calc(100vh - 70px);
+        background-color: #203d5c;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 40px;
+        padding: 40px 20px;
+        margin-left: 0;
+        transition: left 0.4s ease;
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        color: white;
+    }
+
+    .nav-menu a {
+        font-size: 20px;
+        display: block;
+        width: 100%;
+        padding: 10px 0;
+        color: white;
+    }
+
+    .burger-checkbox:checked~.menu-responsive-wrapper {
+        left: 0;
+    }
+
+    .burger-checkbox:checked+.burger-btn span {
+        transform: scale(0);
+    }
+
+    .burger-checkbox:checked+.burger-btn::before {
+        top: 9px;
+        transform: rotate(45deg);
+    }
+
+    .burger-checkbox:checked+.burger-btn::after {
+        bottom: 8px;
+        transform: rotate(-45deg);
+    }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background-color: transparent;
+        }
+}
+
+/* Малые планшеты и крупные смартфоны (до 768px) */
+@media (max-width: 768px) {
+    .hero {
+        height: 350px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .slider-container {
+        height: 250px;
+    }
+
+    .item-detail-wrapper {
+        flex-direction: column;
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .item-image-side,
+    .item-info-side {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .item-info-side h1 {
+        font-size: 1.8rem;
+    }
+
+    .item-actions {
+        flex-direction: column;
+    }
+
+    .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .profile-grid {
+        flex-direction: column;
+        gap: 20px;
+        /* Схлопывание колонок профиля */
+    }
+
+    .cart-wrapper {
+        flex-direction: column;
+    }
+
+    .cart-summary-side {
+        width: 100%;
+        position: static;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .cart-item-info {
+        min-width: 60%;
+    }
+
+    .cart-item-img {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* Мобильные устройства (до 576px) */
+@media (max-width: 576px) {
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .filter-form .form-group {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .filter-form .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    div[style*="max-width: 500px"] .card {
+        padding: 25px 20px !important;
+    }
+
+    .item-info-side h1 {
+        font-size: 1.6rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
